@@ -366,4 +366,81 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
 "sb_publishable_c7wt-nc2QIQMxG0W29Fhjw_EVU-jOG_";
 
-const client = supabase
+const client = supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+async function actualiserCompteur() {
+
+    const affichage =
+        document.getElementById("nombreSignatures");
+
+    const { data, error } = await client
+        .rpc("nombre_signatures");
+
+    if (error) {
+        console.error(error);
+        affichage.textContent = "Indisponible";
+        return;
+    }
+
+    affichage.textContent =
+        Number(data).toLocaleString("fr-FR");
+}
+
+actualiserCompteur();
+
+document.getElementById("petitionForm")
+.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const formulaire = this;
+    const bouton = document.getElementById("boutonSigner");
+    const message = document.getElementById("message");
+
+    if (!formulaire.reportValidity()) return;
+
+    bouton.disabled = true;
+    bouton.textContent = "Enregistrement...";
+    message.textContent = "";
+
+    const signature = {
+        prenom: formulaire.elements.prenom.value.trim(),
+        nom: formulaire.elements.nom.value.trim(),
+        adresse: formulaire.elements.adresse.value.trim(),
+        email: formulaire.elements.email.value.trim(),
+        commentaire: formulaire.elements.commentaire.value.trim()
+    };
+
+    try {
+        const { error } = await client
+            .from("signatures")
+            .insert([signature]);
+
+        if (error) throw error;
+
+        message.style.color = "green";
+        message.textContent =
+            "Merci ! Votre signature a bien été enregistrée.";
+
+        formulaire.reset();
+        await actualiserCompteur();
+
+    } catch (erreur) {
+        console.error(erreur);
+
+        message.style.color = "#b90000";
+        message.textContent =
+            "Impossible d'enregistrer votre signature. Veuillez réessayer.";
+
+    } finally {
+        bouton.disabled = false;
+        bouton.textContent = "JE SIGNE LA PÉTITION";
+    }
+});
+
+</script>
+</body>
+</html>
