@@ -154,3 +154,216 @@ button {
     border-radius: 10px;
     font-size: 20px;
     font-weight:
+bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #920000;
+}
+
+button:disabled {
+    opacity: 0.6;
+}
+
+#message {
+    text-align: center;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+.confidentialite {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.7;
+}
+
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+    margin-top: 50px;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 40px 15px;
+    }
+
+    header p {
+        font-size: 19px;
+    }
+
+    .formulaire {
+        padding: 22px;
+    }
+
+    #nombreSignatures {
+        font-size: 60px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>CETTE AVENUE N'EST PAS UN CIRCUIT.</h1>
+<p>
+Ralentir aujourd'hui,<br>
+c'est éviter un drame demain.
+</p>
+</header>
+
+<main class="container">
+
+<h2>Pour une Avenue du Teil plus sûre</h2>
+
+<p class="introduction">
+L'Avenue du Teil est avant tout un lieu de vie.
+<br><br>
+Mobilisons-nous pour améliorer la sécurité
+des habitants, des enfants et des piétons.
+</p>
+
+<h2>NOS 3 DEMANDES À LA MUNICIPALITÉ</h2>
+
+<div class="mesures">
+
+<div class="mesure">
+<div class="icone">🚸</div>
+<h3>30 km/h</h3>
+<p>Limiter la vitesse sur toute l'avenue.</p>
+</div>
+
+<div class="mesure">
+<div class="icone">🚦</div>
+<h3>Feux intelligents</h3>
+<p>Installer des feux pour réguler la vitesse.</p>
+</div>
+
+<div class="mesure">
+<div class="icone">📸</div>
+<h3>Contrôles radar</h3>
+<p>Renforcer les contrôles de vitesse.</p>
+</div>
+
+</div>
+
+<section class="compteur">
+
+<div id="nombreSignatures">...</div>
+
+<h2>Personnes ont signé la pétition</h2>
+
+</section>
+
+<section class="formulaire">
+
+<h2>✍️ SIGNEZ LA PÉTITION</h2>
+
+<p style="text-align:center">
+Ensemble, faisons entendre la voix des riverains.
+</p>
+
+<form id="petitionForm">
+
+<label for="prenom">Prénom *</label>
+<input
+id="prenom"
+name="prenom"
+type="text"
+maxlength="100"
+required
+>
+
+<label for="nom">Nom *</label>
+<input
+id="nom"
+name="nom"
+type="text"
+maxlength="100"
+required
+>
+
+<label for="adresse">Adresse *</label>
+<input
+id="adresse"
+name="adresse"
+type="text"
+maxlength="250"
+required
+>
+
+<label for="email">Adresse e-mail *</label>
+<input
+id="email"
+name="email"
+type="email"
+maxlength="250"
+required
+>
+
+<label for="commentaire">
+Message au maire (facultatif)
+</label>
+
+<textarea
+id="commentaire"
+name="commentaire"
+maxlength="2000"
+placeholder="Votre message..."
+></textarea>
+
+<label class="case">
+<input type="checkbox" name="accord" required>
+<span>
+Je soutiens cette pétition citoyenne et accepte
+que mes informations soient utilisées pour recueillir
+les signatures et présenter cette pétition à la mairie.
+</span>
+</label>
+
+<p class="confidentialite">
+Les noms, adresses, e-mails et commentaires
+ne sont pas affichés publiquement.
+<br><br>
+Seul le nombre total de signatures est visible.
+<br><br>
+Les informations sont destinées à l'organisateur
+et pourront être transmises à la mairie
+dans le cadre de cette pétition.
+</p>
+
+<button id="boutonSigner" type="submit">
+JE SIGNE LA PÉTITION
+</button>
+
+<p id="message" role="status" aria-live="polite"></p>
+
+</form>
+
+</section>
+
+</main>
+
+<footer>
+<h3>ENSEMBLE, POUR UNE AVENUE PLUS SÛRE !</h3>
+<p>
+Pétition citoyenne des riverains de l'Avenue du Teil
+</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+const SUPABASE_URL =
+"https://bcxkwflcatzjahchgizq.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_c7wt-nc2QIQMxG0W29Fhjw_EVU-jOG_";
+
+const client = supabase
