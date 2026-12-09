@@ -2,196 +2,209 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Cette avenue n'est pas un circuit</title>
+<title>Pétition citoyenne - Avenue du Teil</title>
 
 <style>
-
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#f4f4f4;
-color:#222;
+* {
+  box-sizing: border-box;
 }
 
-.hero{
-height:100vh;
-background:
-linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
-url('https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?q=80&w=1200');
-background-size:cover;
-background-position:center;
-display:flex;
-align-items:center;
-justify-content:center;
-text-align:center;
-color:white;
-padding:20px;
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  color: #222;
 }
 
-.hero-content{
-max-width:900px;
+header {
+  background: #b90000;
+  color: white;
+  text-align: center;
+  padding: 45px 20px;
 }
 
-h1{
-font-size:60px;
-margin-bottom:20px;
-background:#c00000;
-display:inline-block;
-padding:15px 30px;
+header h1 {
+  font-size: clamp(30px, 6vw, 55px);
+  margin: 0 0 20px;
 }
 
-.slogan{
-font-size:28px;
+header p {
+  font-size: 22px;
+  margin: 0;
 }
 
-.section{
-max-width:1000px;
-margin:auto;
-padding:60px 20px;
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 25px 15px;
 }
 
-.cards{
-display:flex;
-gap:20px;
-flex-wrap:wrap;
-justify-content:center;
+h2 {
+  text-align: center;
 }
 
-.card{
-background:white;
-padding:30px;
-border-radius:15px;
-width:250px;
-box-shadow:0 0 15px rgba(0,0,0,.1);
-text-align:center;
+.mesures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+  margin: 30px 0;
 }
 
-.counter{
-font-size:60px;
-font-weight:bold;
-color:#c00000;
-text-align:center;
+.mesure {
+  background: white;
+  padding: 25px 15px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 3px 12px #00000015;
 }
 
-form{
-max-width:600px;
-margin:auto;
+.icone {
+  font-size: 45px;
 }
 
-input,textarea{
-width:100%;
-padding:15px;
-margin-bottom:15px;
-border:1px solid #ddd;
-border-radius:10px;
+.compteur {
+  background: #222;
+  color: white;
+  padding: 35px 20px;
+  text-align: center;
+  border-radius: 15px;
+  margin: 30px 0;
 }
 
-button{
-width:100%;
-background:#c00000;
-border:none;
-color:white;
-padding:18px;
-font-size:18px;
-border-radius:10px;
-cursor:pointer;
+#nombreSignatures {
+  font-size: 65px;
+  font-weight: bold;
+  color: #ff5555;
 }
 
-button:hover{
-background:#a00000;
+.formulaire {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 3px 15px #00000015;
 }
 
+label {
+  display: block;
+  margin-top: 16px;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #aaa;
+  border-radius: 8px;
+  font: inherit;
+}
+
+textarea {
+  min-height: 100px;
+}
+
+.case {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 20px 0;
+  font-weight: normal;
+  line-height: 1.5;
+}
+
+.case input {
+  width: auto;
+  margin-top: 4px;
+}
+
+button {
+  width: 100%;
+  padding: 17px;
+  background: #b90000;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  font-size: 19px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #2166d1;
+  outline-offset: 2px;
+}
+
+#message {
+  text-align: center;
+  margin-top: 18px;
+  font-weight: bold;
+}
+
+.confidentialite {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #555;
+}
+
+footer {
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+  margin-top: 40px;
+}
 </style>
 </head>
 
 <body>
 
-<section class="hero">
+<header>
+  <h1>CETTE AVENUE N'EST PAS UN CIRCUIT.</h1>
+  <p>Ralentir aujourd'hui,<br>
+  c'est éviter un drame demain.</p>
+</header>
 
-<div class="hero-content">
+<main class="container">
 
-<h1>CETTE AVENUE N'EST PAS UN CIRCUIT</h1>
+<h2>Pour une Avenue du Teil plus sûre</h2>
 
-<div class="slogan">
-Ralentir aujourd'hui,<br>
-c'est éviter un drame demain.
-</div>
-
-</div>
-
-</section>
-
-<div class="section">
-
-<h2 style="text-align:center;">
-🚸 NOS DEMANDES
-</h2>
-
-<br>
-
-<div class="cards">
-
-<div class="card">
-<h3>🚸 30 km/h</h3>
-<p>Sur toute l'avenue</p>
-</div>
-
-<div class="card">
-<h3>🚦 Feux intelligents</h3>
-<p>Pour réduire la vitesse</p>
-</div>
-
-<div class="card">
-<h3>📸 Contrôles radar</h3>
-<p>Renforcés</p>
-</div>
-
-</div>
-
-</div>
-
-<div class="section">
-
-<div class="counter">
-0
-</div>
-
-<p style="text-align:center">
-personnes ont signé la pétition
+<p style="text-align:center;line-height:1.7">
+L'Avenue du Teil est avant tout un lieu de vie.
+Mobilisons-nous pour améliorer la sécurité
+des habitants, des enfants et des piétons.
 </p>
 
-</div>
+<h2>Nos 3 demandes à la municipalité</h2>
 
-<div class="section">
+<div class="mesures">
 
-<h2 style="text-align:center">
-Signer la pétition
-</h2>
+  <div class="mesure">
+    <div class="icone">🚸</div>
+    <h3>30 km/h</h3>
+    <p>Limiter la vitesse sur toute l'avenue.</p>
+  </div>
 
-<br>
+  <div class="mesure">
+    <div class="icone">🚦</div>
+    <h3>Feux intelligents</h3>
+    <p>Installer des feux pour réguler la vitesse.</p>
+  </div>
 
-<form>
-
-<input type="text" placeholder="Prénom">
-
-<input type="text" placeholder="Nom">
-
-<input type="text" placeholder="Adresse">
-
-<input type="email" placeholder="Email">
-
-<textarea rows="4"
-placeholder="Commentaire facultatif"></textarea>
-
-<button>
-Je soutiens cette pétition
-</button>
-
-</form>
+  <div class="mesure">
+    <div class="icone">📸</div>
+    <h3>Contrôles radar</h3>
+    <p>Renforcer les contrôles de vitesse.</p>
+  </div>
 
 </div>
 
-</body>
-</html>
+<section
